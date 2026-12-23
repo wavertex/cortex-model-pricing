@@ -39,6 +39,13 @@ test('an exactly halved output is held as a jump', () => {
   assert.deepEqual(prices(r), [['1', '2']]);
   assert.equal(r.held[0].reason, 'jump');
 });
+test('changes just inside the jump bounds are published', () => {
+  assert.deepEqual(prices(run({ published: [row('m', 1, 2)], candidates: [row('m', 1.99, 2)] })), [['1.99', '2']]);
+  const r = run({ published: [row('m', 1, 2)], candidates: [row('m', 1, 1.02)] });
+  assert.deepEqual(prices(r), [['1', '1.02']]);
+  assert.deepEqual(r.held, []);
+  assert.deepEqual(prices(run({ published: [row('m', 1, 2)], candidates: [row('m', 0.51, 2)] })), [['0.51', '2']]);
+});
 test('a move from zero to a paid price is held as a jump', () => {
   const r = run({ published: [row('m', 0, 0)], candidates: [row('m', 1, 2)] });
   assert.deepEqual(prices(r), [['0', '0']]);
@@ -60,6 +67,7 @@ test('a changed price the reference disagrees with is held as a mismatch', () =>
 test('a new model the reference disagrees with is held and absent', () => {
   const r = run({ candidates: [row('m', 1, 2)], reference: refOf('m', 1, 3) });
   assert.deepEqual(r.prices, []);
+  assert.deepEqual(r.proposed, [row('m', 1, 2)]);
   assert.equal(r.held[0].reason, 'mismatch');
   assert.equal(r.held[0].from, null);
 });
@@ -90,6 +98,26 @@ test('an override replaces the price and is never held', () => {
   assert.deepEqual(r.prices, [row('m', 3, 4)]);
   assert.deepEqual(r.proposed, [row('m', 3, 4)]);
   assert.deepEqual(r.held, []);
+});
+const bad = (o) => ({ provider: 'openai', model: 'bad-model', note: 'why', ...o });
+test('an incomplete or malformed override throws, naming the model', () => {
+  for (const o of [
+    { input_cost_per_mtok: '1.2' },
+    { output_cost_per_mtok: '1.2' },
+    { exlude: true },
+    { input_cost_per_mtok: '3.00', output_cost_per_mtok: '4' },
+    { input_cost_per_mtok: 3, output_cost_per_mtok: '4' },
+    { input_cost_per_mtok: '1e-7', output_cost_per_mtok: '4' },
+    { input_cost_per_mtok: '04', output_cost_per_mtok: '4' },
+    { input_cost_per_mtok: '0.1234567', output_cost_per_mtok: '4' },
+  ]) {
+    assert.throws(() => run({ published: [row('bad-model', 1, 2)], candidates: [row('bad-model', 1, 2)], overrides: [bad(o)] }),
+      /openai.*bad-model/);
+  }
+});
+test('valid override prices are accepted', () => {
+  const r = run({ overrides: [bad({ input_cost_per_mtok: '0', output_cost_per_mtok: '0.15' })] });
+  assert.deepEqual(prices(r), [['0', '0.15']]);
 });
 test('an override adds a model no source has', () => {
   const r = run({

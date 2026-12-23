@@ -17,6 +17,8 @@ const disagrees = (r, ref) => {
   const p = price(r);
   return Math.abs(p.input - ref.input) > TOLERANCE || Math.abs(p.output - ref.output) > TOLERANCE;
 };
+const DECIMAL = /^(0|[1-9]\d*)(\.\d{0,5}[1-9])?$/;
+const valid = (v) => typeof v === 'string' && DECIMAL.test(v);
 const byCodeUnit = (a, b) =>
   a.provider < b.provider ? -1 : a.provider > b.provider ? 1 : a.model < b.model ? -1 : a.model > b.model ? 1 : 0;
 
@@ -29,12 +31,14 @@ export function decide({ published, candidates, reference, overrides }) {
 
   for (const [key, o] of overridden) {
     if (o.exclude) continue;
-    const base = candidates.get(key) ?? current.get(key);
+    if (!valid(o.input_cost_per_mtok) || !valid(o.output_cost_per_mtok)) {
+      throw new Error(`Override for ${o.provider} ${o.model} needs both prices as decimal strings, or exclude: true`);
+    }
     const r = {
       provider: o.provider,
       model: o.model,
-      input_cost_per_mtok: String(o.input_cost_per_mtok ?? base?.input_cost_per_mtok),
-      output_cost_per_mtok: String(o.output_cost_per_mtok ?? base?.output_cost_per_mtok),
+      input_cost_per_mtok: o.input_cost_per_mtok,
+      output_cost_per_mtok: o.output_cost_per_mtok,
       currency: 'USD',
     };
     prices.push(r);
@@ -78,7 +82,7 @@ export function heldReport(held) {
   for (const h of held) {
     const ref = h.reference ? `${h.reference.input} / ${h.reference.output}` : '-';
     const line = `| ${h.provider} | ${h.model} | ${cell(h.from)} | ${cell(h.to)} | ${ref} | ${h.reason} |`;
-    const footer = `\nand ${held.length - shown} more, see the diff`;
+    const footer = `\n\nand ${held.length - shown} more, see the diff`;
     if (size + line.length + 1 + footer.length >= REPORT_LIMIT) break;
     lines.push(line);
     size += line.length + 1;

@@ -8,7 +8,7 @@ export const PROVIDERS = [
   { key: 'together_ai', litellm: 'together_ai', modelsDev: 'togetherai' },
   { key: 'deepseek', litellm: 'deepseek', modelsDev: 'deepseek' },
   { key: 'xai', litellm: 'xai', modelsDev: 'xai' },
-  { key: 'openrouter', litellm: null, modelsDev: 'openrouter' },
+  { key: 'openrouter', litellm: null, modelsDev: null },
 ];
 
 const MODES = new Set(['chat', 'responses', 'completion']);
@@ -61,6 +61,7 @@ export function candidatesFrom(litellm, openrouter) {
 export function referenceFrom(modelsDev) {
   const ref = new Map();
   for (const p of PROVIDERS) {
+    if (p.modelsDev === null) continue;
     for (const [id, m] of Object.entries(modelsDev[p.modelsDev]?.models ?? {})) {
       const { input, output } = m.cost ?? {};
       if (typeof input === 'number' && typeof output === 'number') ref.set(rowKey(p.key, id), { input, output });

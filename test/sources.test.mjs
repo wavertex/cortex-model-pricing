@@ -61,3 +61,7 @@ test('models.dev: provider ids mapped, incomplete costs ignored', () => {
   const md = { google: { models: { g: { cost: { input: 1, output: 2 } }, h: {}, i: { cost: { input: 1 } }, j: { cost: { output: 2 } } } } };
   assert.deepEqual([...referenceFrom(md)], [['google_gemini g', { input: 1, output: 2 }]]);
 });
+test('models.dev: no OpenRouter reference, even under a "null" key', () => {
+  const models = { 'a/b': { cost: { input: 1, output: 2 } } };
+  assert.equal(referenceFrom({ openrouter: { models }, null: { models } }).size, 0);
+});

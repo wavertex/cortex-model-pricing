@@ -50,7 +50,7 @@ The prices come from third parties and can be wrong or late. The provider's own 
 
 ## How the list is updated
 
-A GitHub Actions workflow runs every day and after each push to `main`. It reads prices from LiteLLM and OpenRouter, and compares them with models.dev. A new model that models.dev does not know is published without this comparison. If one of the three cannot be read, the run fails and the published list stays as it was.
+A GitHub Actions workflow runs every day and after each push to `main`. It reads prices from LiteLLM and OpenRouter, and compares the LiteLLM ones with models.dev. A new model that models.dev does not know is published without this comparison. OpenRouter prices are not compared, because they come from OpenRouter's own API, which is the authoritative source. If one of the three cannot be read, the run fails and the published list stays as it was.
 
 Most changes are published right away. A change is held for a person to review when:
 

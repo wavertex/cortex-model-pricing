@@ -20,6 +20,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # A run that waited for another one must start from the prices that one pushed.
       - uses: actions/checkout@v7
@@ -47,6 +50,10 @@ jobs:
           git commit -m 'chore: update prices'
           git push origin main
 
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+      # Last, so that a failure here does not block the publication.
       - name: Propose the held changes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,13 +82,3 @@ jobs:
               git push origin --delete held-prices
             fi
           fi
-
-  deploy:
-    needs: update
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5

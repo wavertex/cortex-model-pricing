@@ -115,6 +115,20 @@ test('an incomplete or malformed override throws, naming the model', () => {
       /openai.*bad-model/);
   }
 });
+test('an override without a known provider and a model throws, naming the entry', () => {
+  const price = { input_cost_per_mtok: '1', output_cost_per_mtok: '2' };
+  for (const o of [
+    { model: 'm', ...price },
+    { provider: 'azure', model: 'm', ...price },
+    { provider: 'openai', model: '', ...price },
+    { provider: 'azure', model: 'm', exclude: true },
+  ]) {
+    assert.throws(() => run({ overrides: [o] }), (e) => e.message.includes(JSON.stringify(o)));
+  }
+});
+test('exclude counts only when it is true', () => {
+  assert.throws(() => run({ overrides: [{ provider: 'openai', model: 'm', exclude: 'false' }] }), /openai m needs both prices/);
+});
 test('valid override prices are accepted', () => {
   const r = run({ overrides: [bad({ input_cost_per_mtok: '0', output_cost_per_mtok: '0.15' })] });
   assert.deepEqual(prices(r), [['0', '0.15']]);

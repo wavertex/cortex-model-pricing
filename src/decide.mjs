@@ -1,4 +1,4 @@
-import { rowKey } from './sources.mjs';
+import { PROVIDERS, rowKey } from './sources.mjs';
 
 const TOLERANCE = 1e-6;
 const REPORT_LIMIT = 60000;
@@ -30,7 +30,10 @@ export function decide({ published, candidates, reference, overrides }) {
   const held = [];
 
   for (const [key, o] of overridden) {
-    if (o.exclude) continue;
+    if (!PROVIDERS.some((p) => p.key === o.provider) || typeof o.model !== 'string' || !o.model) {
+      throw new Error(`Override without a known provider and a model: ${JSON.stringify(o)}`);
+    }
+    if (o.exclude === true) continue;
     if (!valid(o.input_cost_per_mtok) || !valid(o.output_cost_per_mtok)) {
       throw new Error(`Override for ${o.provider} ${o.model} needs both prices as decimal strings, or exclude: true`);
     }

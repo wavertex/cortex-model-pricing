@@ -50,7 +50,7 @@ The prices come from third parties and can be wrong or late. The provider's own 
 
 ## How the list is updated
 
-A GitHub Actions workflow runs every day and after each push to `main`. It reads prices from LiteLLM and OpenRouter, and compares them with models.dev. If one of the three cannot be read, the run fails and the published list stays as it was.
+A GitHub Actions workflow runs every day and after each push to `main`. It reads prices from LiteLLM and OpenRouter, and compares them with models.dev. A new model that models.dev does not know is published without this comparison. If one of the three cannot be read, the run fails and the published list stays as it was.
 
 Most changes are published right away. A change is held for a person to review when:
 
@@ -65,7 +65,7 @@ While a change is held, the list keeps the old price. A new model that is held i
 All held changes are in one pull request, "Approve held price changes", with a table of the old price, the new price and the models.dev price. Each run brings it up to date, and closes it when nothing is held any more.
 
 - To approve the changes, merge the pull request.
-- To refuse a change, add an entry for that model to `overrides.json` on `main`. The next run removes the change from the pull request.
+- To refuse a change, add an entry for that model to `overrides.json` on `main`: give the price to keep, or use `exclude` to leave the model out. The next run removes the change from the pull request.
 
 Merging approves everything in the pull request, so add the overrides first and wait for the run to finish. Closing the pull request does not refuse anything: the next run opens a new one.
 
@@ -86,7 +86,7 @@ To set a price:
 ]
 ```
 
-Both prices are required, as decimal strings with at most six decimals and no trailing zeros (`"1.5"`, not `"1.50"`). The model does not have to exist in the sources. If an entry is malformed, the run fails.
+Both prices are required, as decimal strings with at most six decimals and no trailing zeros (`"1.5"`, not `"1.50"`). The model does not have to exist in the sources.
 
 To leave a model out of the list:
 
@@ -99,6 +99,8 @@ To leave a model out of the list:
   }
 ]
 ```
+
+`provider` must be one of the values in the table above, and `model` must match the name in the list exactly: a misspelled name is not detected. The run fails if an entry has an unknown provider, no model, or neither `"exclude": true` nor two valid prices.
 
 ## Running it locally
 

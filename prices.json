@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-23T17:36:41.711Z",
+"generated_at": "2026-12-23T17:57:12.945Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
@@ -450,7 +450,7 @@
 {"provider":"openrouter","model":"deepseek/deepseek-v4-flash-0731","input_cost_per_mtok":"0.06","output_cost_per_mtok":"0.18","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4-flash-0731:batch","input_cost_per_mtok":"0.048","output_cost_per_mtok":"0.144","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4-flash-vision-exp","input_cost_per_mtok":"0.2156","output_cost_per_mtok":"0.6468","currency":"USD"},
-{"provider":"openrouter","model":"deepseek/deepseek-v4-pro","input_cost_per_mtok":"0.80627","output_cost_per_mtok":"1.5652","currency":"USD"},
+{"provider":"openrouter","model":"deepseek/deepseek-v4-pro","input_cost_per_mtok":"0.79613","output_cost_per_mtok":"1.5652","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4-pro-0813","input_cost_per_mtok":"0.66","output_cost_per_mtok":"1.98","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash","input_cost_per_mtok":"0.13","output_cost_per_mtok":"0.59","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017","input_cost_per_mtok":"0.098","output_cost_per_mtok":"0.294","currency":"USD"},

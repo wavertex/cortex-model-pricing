@@ -56,7 +56,7 @@ Most changes are published right away. A change is held for a person to review w
 
 - **jump**: the input or output price at least doubles, drops to half or less, or goes from zero to a paid price;
 - **mismatch**: the price is new or has changed, and models.dev gives a different one;
-- **gone**: a published model is no longer in the sources.
+- **gone**: a published model no longer has a price in the sources.
 
 While a change is held, the list keeps the old price. A new model that is held is not in the list yet.
 
@@ -81,12 +81,13 @@ To set a price:
     "provider": "openai",
     "model": "example-model",
     "input_cost_per_mtok": "1.25",
-    "output_cost_per_mtok": "10"
+    "output_cost_per_mtok": "10",
+    "note": "LiteLLM still has the old price"
   }
 ]
 ```
 
-Both prices are required, as decimal strings with at most six decimals and no trailing zeros (`"1.5"`, not `"1.50"`). The model does not have to exist in the sources.
+Both prices are required, as decimal strings with at most six decimals and no trailing zeros (`"1.5"`, not `"1.50"`). The model does not have to exist in the sources. `note` is optional and records why the entry exists.
 
 To leave a model out of the list:
 

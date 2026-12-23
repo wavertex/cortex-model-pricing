@@ -110,6 +110,7 @@ test('an incomplete or malformed override throws, naming the model', () => {
     { input_cost_per_mtok: '1e-7', output_cost_per_mtok: '4' },
     { input_cost_per_mtok: '04', output_cost_per_mtok: '4' },
     { input_cost_per_mtok: '0.1234567', output_cost_per_mtok: '4' },
+    { input_cost_per_mtok: '1234567890123', output_cost_per_mtok: '4' },
   ]) {
     assert.throws(() => run({ published: [row('bad-model', 1, 2)], candidates: [row('bad-model', 1, 2)], overrides: [bad(o)] }),
       /openai.*bad-model/);

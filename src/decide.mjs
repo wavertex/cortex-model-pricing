@@ -17,7 +17,7 @@ const disagrees = (r, ref) => {
   const p = price(r);
   return Math.abs(p.input - ref.input) > TOLERANCE || Math.abs(p.output - ref.output) > TOLERANCE;
 };
-const DECIMAL = /^(0|[1-9]\d*)(\.\d{0,5}[1-9])?$/;
+const DECIMAL = /^(0|[1-9]\d{0,11})(\.\d{0,5}[1-9])?$/;
 const valid = (v) => typeof v === 'string' && DECIMAL.test(v);
 const byCodeUnit = (a, b) =>
   a.provider < b.provider ? -1 : a.provider > b.provider ? 1 : a.model < b.model ? -1 : a.model > b.model ? 1 : 0;
@@ -29,7 +29,7 @@ export function decide({ published, candidates, reference, overrides }) {
   const proposed = [];
   const held = [];
 
-  for (const [key, o] of overridden) {
+  for (const o of overridden.values()) {
     if (!PROVIDERS.some((p) => p.key === o.provider) || typeof o.model !== 'string' || !o.model) {
       throw new Error(`Override without a known provider and a model: ${JSON.stringify(o)}`);
     }

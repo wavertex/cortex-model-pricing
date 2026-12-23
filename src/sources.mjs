@@ -13,12 +13,15 @@ export const PROVIDERS = [
 
 const MODES = new Set(['chat', 'responses', 'completion']);
 
+// An empty name makes installations refuse the whole list; `|` or a newline could forge a row in the held report.
+const NAME = /^[\w.:/~+-]+$/;
+
 export const rowKey = (provider, model) => `${provider} ${model}`;
 
-// Decimal string per million tokens, or null when the value is not a non-negative number.
+// Decimal string per million tokens, or null when the value is not a number, is negative or needs more than 12 digits.
 function perMtok(perToken) {
   const n = Number(perToken);
-  if (perToken == null || !Number.isFinite(n) || n < 0) return null;
+  if (perToken == null || !(n >= 0 && n < 1e6)) return null;
   return String(Number((n * 1e6).toFixed(6)));
 }
 
@@ -35,15 +38,17 @@ export function candidatesFrom(litellm, openrouter) {
     const hasPrefix = id.startsWith(`${provider.litellm}/`);
     const model = hasPrefix ? id.slice(provider.litellm.length + 1) : id;
     if (provider.litellm === 'azure' && model.includes('/')) continue;
+    if (!NAME.test(model)) continue;
     const input = perMtok(v.input_cost_per_token);
     const output = perMtok(v.output_cost_per_token);
     if (!input || !output || input === '0' || output === '0') continue;
     const key = rowKey(provider.key, model);
-    if (rows.has(key) && prefixed.has(key) && !hasPrefix) continue;
+    if (prefixed.has(key) && !hasPrefix) continue;
     rows.set(key, row(provider.key, model, input, output));
     if (hasPrefix) prefixed.add(key);
   }
   for (const m of openrouter.data) {
+    if (typeof m.id !== 'string' || !NAME.test(m.id)) continue;
     const input = perMtok(m.pricing?.prompt);
     const output = perMtok(m.pricing?.completion);
     if (input === null || output === null) continue;

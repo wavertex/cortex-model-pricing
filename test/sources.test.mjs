@@ -20,7 +20,10 @@ test('skips Azure regional variants', () => {
   assert.equal(from({ 'azure/eu/gpt-4o': chat('azure', 1e-6, 1e-6) }).size, 0);
 });
 test('keeps chat, responses and completion only', () => {
-  assert.equal(from({ a: chat('openai', 1e-6, 1e-6, 'embedding'), b: chat('openai', 1e-6, 1e-6, 'responses') }).size, 1);
+  const rows = from({
+    a: chat('openai', 1e-6, 1e-6, 'embedding'), b: chat('openai', 1e-6, 1e-6, 'responses'),
+    c: chat('openai', 1e-6, 1e-6, 'completion'), d: chat('openai', 1e-6, 1e-6) });
+  assert.deepEqual([...rows.keys()], ['openai b', 'openai c', 'openai d']);
 });
 test('skips a missing price and a zero on either side', () => {
   assert.equal(from({ a: chat('openai', 1e-6, undefined), b: chat('openai', 0, 0), c: chat('azure', 1.4e-7, 0) }).size, 0);
@@ -42,7 +45,19 @@ test('OpenRouter: keeps the id, skips negative prices, allows zero only for :fre
     { id: 'a/c', pricing: { prompt: '0', completion: '0' } } ] };
   assert.deepEqual([...from({}, or).keys()], ['openrouter openai/gpt-4o', 'openrouter a/b:free']);
 });
+test('skips a missing name and one that could forge a report row', () => {
+  const price = [1e-6, 1e-6];
+  assert.equal(from({ 'openai/': chat('openai', ...price), 'a|b': chat('openai', ...price), 'a\nb': chat('openai', ...price) }).size, 0);
+  const pricing = { prompt: '0.000001', completion: '0.000001' };
+  const data = [{ id: '', pricing }, { id: 'a|b', pricing }, { id: 'a\nb', pricing }, { pricing },
+    { pricing: { prompt: '0', completion: '0' } }];
+  assert.equal(from({}, { data }).size, 0);
+});
+test('skips a price over 12 digits per million tokens', () => {
+  const rows = from({ a: chat('openai', 1e6, 1e-6), b: chat('openai', 1e-6, 1e16), c: chat('openai', 1e-6, 999999.9999999999) });
+  assert.deepEqual([...rows.values()].map((r) => [r.model, r.output_cost_per_mtok]), [['c', '999999999999.9999']]);
+});
 test('models.dev: provider ids mapped, incomplete costs ignored', () => {
-  const md = { google: { models: { g: { cost: { input: 1, output: 2 } }, h: {}, i: { cost: { input: 1 } } } } };
+  const md = { google: { models: { g: { cost: { input: 1, output: 2 } }, h: {}, i: { cost: { input: 1 } }, j: { cost: { output: 2 } } } } };
   assert.deepEqual([...referenceFrom(md)], [['google_gemini g', { input: 1, output: 2 }]]);
 });

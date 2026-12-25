@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-25T13:47:32.743Z",
+"generated_at": "2026-12-25T17:28:13.311Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
@@ -579,6 +579,7 @@
 {"provider":"openrouter","model":"moonshotai/kimi-k3.1-pro","input_cost_per_mtok":"0.3","output_cost_per_mtok":"8","currency":"USD"},
 {"provider":"openrouter","model":"moonshotai/kimi-k3.1-pro:batch","input_cost_per_mtok":"0.372","output_cost_per_mtok":"5.583","currency":"USD"},
 {"provider":"openrouter","model":"moonshotai/kimi-k3.1-pro:tee","input_cost_per_mtok":"4","output_cost_per_mtok":"20","currency":"USD"},
+{"provider":"openrouter","model":"moonshotai/kimi-k3.2-flash","input_cost_per_mtok":"0.3","output_cost_per_mtok":"1.2","currency":"USD"},
 {"provider":"openrouter","model":"moonshotai/kimi-k3:batch","input_cost_per_mtok":"2.28","output_cost_per_mtok":"11.4","currency":"USD"},
 {"provider":"openrouter","model":"moonshotai/kimi-k3:tee","input_cost_per_mtok":"2.3","output_cost_per_mtok":"12","currency":"USD"},
 {"provider":"openrouter","model":"morph/morph-v3-fast","input_cost_per_mtok":"0.8","output_cost_per_mtok":"1.2","currency":"USD"},

@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-26T11:59:27.571Z",
+"generated_at": "2026-12-26T13:03:12.207Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
@@ -708,7 +708,7 @@
 {"provider":"openrouter","model":"qwen/qwen3-14b","input_cost_per_mtok":"0.12","output_cost_per_mtok":"0.24","currency":"USD"},
 {"provider":"openrouter","model":"qwen/qwen3-235b-a22b-2507","input_cost_per_mtok":"0.14","output_cost_per_mtok":"0.8","currency":"USD"},
 {"provider":"openrouter","model":"qwen/qwen3-30b-a3b","input_cost_per_mtok":"0.12","output_cost_per_mtok":"0.5","currency":"USD"},
-{"provider":"openrouter","model":"qwen/qwen3-30b-a3b-instruct-2507","input_cost_per_mtok":"0.1","output_cost_per_mtok":"0.3","currency":"USD"},
+{"provider":"openrouter","model":"qwen/qwen3-30b-a3b-instruct-2507","input_cost_per_mtok":"0.09","output_cost_per_mtok":"0.3","currency":"USD"},
 {"provider":"openrouter","model":"qwen/qwen3-32b","input_cost_per_mtok":"0.08","output_cost_per_mtok":"0.28","currency":"USD"},
 {"provider":"openrouter","model":"qwen/qwen3-coder","input_cost_per_mtok":"0.3","output_cost_per_mtok":"1","currency":"USD"},
 {"provider":"openrouter","model":"qwen/qwen3-coder-30b-a3b-instruct","input_cost_per_mtok":"0.15","output_cost_per_mtok":"0.6","currency":"USD"},

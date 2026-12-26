@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-26T00:15:09.004Z",
+"generated_at": "2026-12-26T03:28:07.052Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
@@ -452,11 +452,11 @@
 {"provider":"openrouter","model":"deepseek/deepseek-v4-pro","input_cost_per_mtok":"0.89","output_cost_per_mtok":"1.5069","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4-pro-0813","input_cost_per_mtok":"1.32","output_cost_per_mtok":"3.96","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash","input_cost_per_mtok":"0.05","output_cost_per_mtok":"0.24","currency":"USD"},
-{"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017","input_cost_per_mtok":"0.045","output_cost_per_mtok":"0.25","currency":"USD"},
+{"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017","input_cost_per_mtok":"0.04","output_cost_per_mtok":"0.3","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017:batch","input_cost_per_mtok":"0.035","output_cost_per_mtok":"0.149","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017:tee","input_cost_per_mtok":"0.21","output_cost_per_mtok":"1.1","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214","input_cost_per_mtok":"0.02","output_cost_per_mtok":"0.1","currency":"USD"},
-{"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214:batch","input_cost_per_mtok":"0.03","output_cost_per_mtok":"0.176","currency":"USD"},
+{"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214:batch","input_cost_per_mtok":"0.026","output_cost_per_mtok":"0.151","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214:tee","input_cost_per_mtok":"0.21","output_cost_per_mtok":"1.1","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash:batch","input_cost_per_mtok":"0.05","output_cost_per_mtok":"0.15","currency":"USD"},
 {"provider":"openrouter","model":"elorian/glimpse","input_cost_per_mtok":"0.6","output_cost_per_mtok":"3","currency":"USD"},

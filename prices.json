@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-26T03:28:07.052Z",
+"generated_at": "2026-12-26T11:59:27.571Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
@@ -452,7 +452,7 @@
 {"provider":"openrouter","model":"deepseek/deepseek-v4-pro","input_cost_per_mtok":"0.89","output_cost_per_mtok":"1.5069","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4-pro-0813","input_cost_per_mtok":"1.32","output_cost_per_mtok":"3.96","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash","input_cost_per_mtok":"0.05","output_cost_per_mtok":"0.24","currency":"USD"},
-{"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017","input_cost_per_mtok":"0.04","output_cost_per_mtok":"0.3","currency":"USD"},
+{"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017","input_cost_per_mtok":"0.045","output_cost_per_mtok":"0.25","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017:batch","input_cost_per_mtok":"0.035","output_cost_per_mtok":"0.149","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1017:tee","input_cost_per_mtok":"0.21","output_cost_per_mtok":"1.1","currency":"USD"},
 {"provider":"openrouter","model":"deepseek/deepseek-v4.1-flash-1214","input_cost_per_mtok":"0.02","output_cost_per_mtok":"0.1","currency":"USD"},
@@ -511,7 +511,7 @@
 {"provider":"openrouter","model":"google/gemma-4-26b-a4b-it","input_cost_per_mtok":"0.05625","output_cost_per_mtok":"0.16875","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-26b-a4b-it:free","input_cost_per_mtok":"0","output_cost_per_mtok":"0","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-26b-a4b-it:tee","input_cost_per_mtok":"0.032","output_cost_per_mtok":"0.117","currency":"USD"},
-{"provider":"openrouter","model":"google/gemma-4-31b-it","input_cost_per_mtok":"0.089","output_cost_per_mtok":"0.148","currency":"USD"},
+{"provider":"openrouter","model":"google/gemma-4-31b-it","input_cost_per_mtok":"0.069","output_cost_per_mtok":"0.116","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-31b-it:free","input_cost_per_mtok":"0","output_cost_per_mtok":"0","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-31b-it:tee","input_cost_per_mtok":"0.096","output_cost_per_mtok":"0.296","currency":"USD"},
 {"provider":"openrouter","model":"gryphe/mythomax-l2-13b","input_cost_per_mtok":"0.08","output_cost_per_mtok":"0.11","currency":"USD"},
@@ -772,6 +772,7 @@
 {"provider":"openrouter","model":"tencent/hy4","input_cost_per_mtok":"0.417","output_cost_per_mtok":"1.2505","currency":"USD"},
 {"provider":"openrouter","model":"tencent/hy4-flash","input_cost_per_mtok":"0.035","output_cost_per_mtok":"0.1405","currency":"USD"},
 {"provider":"openrouter","model":"tencent/hy4.1-flash","input_cost_per_mtok":"0.035","output_cost_per_mtok":"0.1405","currency":"USD"},
+{"provider":"openrouter","model":"tencent/hy4.1-flash:tee","input_cost_per_mtok":"0.15","output_cost_per_mtok":"0.6","currency":"USD"},
 {"provider":"openrouter","model":"thedrummer/cydonia-24b-v4.1","input_cost_per_mtok":"0.3","output_cost_per_mtok":"0.5","currency":"USD"},
 {"provider":"openrouter","model":"thedrummer/skyfall-36b-v2","input_cost_per_mtok":"0.55","output_cost_per_mtok":"0.8","currency":"USD"},
 {"provider":"openrouter","model":"thedrummer/unslopnemo-12b","input_cost_per_mtok":"0.4","output_cost_per_mtok":"0.4","currency":"USD"},

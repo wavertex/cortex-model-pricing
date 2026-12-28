@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-28T01:58:44.935Z",
+"generated_at": "2026-12-28T11:19:30.558Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
@@ -509,10 +509,10 @@
 {"provider":"openrouter","model":"google/gemma-3-12b-it","input_cost_per_mtok":"0.05","output_cost_per_mtok":"0.15","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-3-27b-it","input_cost_per_mtok":"0.08","output_cost_per_mtok":"0.45","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-3-4b-it","input_cost_per_mtok":"0.05","output_cost_per_mtok":"0.1","currency":"USD"},
-{"provider":"openrouter","model":"google/gemma-4-26b-a4b-it","input_cost_per_mtok":"0.05625","output_cost_per_mtok":"0.16875","currency":"USD"},
+{"provider":"openrouter","model":"google/gemma-4-26b-a4b-it","input_cost_per_mtok":"0.075","output_cost_per_mtok":"0.225","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-26b-a4b-it:free","input_cost_per_mtok":"0","output_cost_per_mtok":"0","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-26b-a4b-it:tee","input_cost_per_mtok":"0.032","output_cost_per_mtok":"0.117","currency":"USD"},
-{"provider":"openrouter","model":"google/gemma-4-31b-it","input_cost_per_mtok":"0.049","output_cost_per_mtok":"0.082","currency":"USD"},
+{"provider":"openrouter","model":"google/gemma-4-31b-it","input_cost_per_mtok":"0.085","output_cost_per_mtok":"0.142","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-31b-it:free","input_cost_per_mtok":"0","output_cost_per_mtok":"0","currency":"USD"},
 {"provider":"openrouter","model":"google/gemma-4-31b-it:tee","input_cost_per_mtok":"0.095","output_cost_per_mtok":"0.29","currency":"USD"},
 {"provider":"openrouter","model":"gryphe/mythomax-l2-13b","input_cost_per_mtok":"0.08","output_cost_per_mtok":"0.11","currency":"USD"},

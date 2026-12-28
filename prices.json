@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"generated_at": "2026-12-28T14:55:17.462Z",
+"generated_at": "2026-12-28T15:02:52.529Z",
 "prices": [
 {"provider":"anthropic","model":"claude-fable-5","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},
 {"provider":"anthropic","model":"claude-fable-5-1","input_cost_per_mtok":"10","output_cost_per_mtok":"50","currency":"USD"},

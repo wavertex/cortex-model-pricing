@@ -83,6 +83,20 @@ for (const [title, name, answer] of failures) {
   });
 }
 
+test('the run fails when more than 10 % of the OpenRouter models vanish at once', async (t) => {
+  const { dir, read } = await setup(t);
+  const withModels = (n) => ({
+    ...sources(),
+    openrouter: { data: Array.from({ length: n }, (_, i) => ({ id: `a/${i}`, pricing: { prompt: '0.000003', completion: '0.000004' } })) },
+  });
+  await update({ dir, fetchJson: serve(withModels(20)), now: NOW });
+  const before = await read('prices.json');
+  await assert.rejects(update({ dir, fetchJson: serve(withModels(17)), now: LATER }), /3 of 20 OpenRouter models/);
+  assert.equal(await read('prices.json'), before);
+  await update({ dir, fetchJson: serve(withModels(18)), now: LATER });
+  assert.equal(JSON.parse(await read('prices.json')).prices.length, 19);
+});
+
 test('an unreadable prices.json fails the run instead of starting over', async (t) => {
   const { dir, read } = await setup(t);
   await writeFile(join(dir, 'prices.json'), '{');

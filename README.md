@@ -52,7 +52,9 @@ The prices come from third parties and can be wrong or late. The provider's own 
 
 A GitHub Actions workflow runs every day and after each push to `main`. It reads prices from LiteLLM and OpenRouter, and compares the LiteLLM ones with models.dev. A new model that models.dev does not know is published without this comparison. OpenRouter prices are not compared, because they come from OpenRouter's own API, which is the authoritative source. If one of the three cannot be read, the run fails and the published list stays as it was.
 
-Most changes are published right away. A change is held for a person to review when:
+OpenRouter changes are published right away, because its prices move several times a day. Only a price that falls to zero is held, as a jump, unless the model's name ends in `:free`. If more than 10 % of the published OpenRouter models are missing from its answer, the run fails; if they are really gone, delete their entries from `prices.json` by hand.
+
+Most changes from the other providers are published right away too. A change is held for a person to review when:
 
 - **jump**: the input or output price at least doubles, drops to half or less, or goes from zero to a paid price;
 - **mismatch**: the price is new or has changed, and models.dev gives a different one;
@@ -62,12 +64,12 @@ While a change is held, the list keeps the old price. A new model that is held i
 
 ## Reviewing held changes
 
-All held changes are in one pull request, "Approve held price changes", with a table of the old price, the new price and the models.dev price. Each run brings it up to date, and closes it when nothing is held any more.
+All held changes are in one pull request, "Approve held price changes", with a table of the old price, the new price and the models.dev price. Only the daily run opens it, so there is at most one new request a day. Each run brings an open one up to date, and closes it when nothing is held any more.
 
 - To approve the changes, merge the pull request.
 - To refuse a change, add an entry for that model to `overrides.json` on `main`: give the price to keep, or use `exclude` to leave the model out. The next run removes the change from the pull request.
 
-Merging approves everything in the pull request, so add the overrides first and wait for the run to finish. Closing the pull request does not refuse anything: the next run opens a new one.
+Merging approves everything in the pull request, so add the overrides first and wait for the run to finish. Closing the pull request does not refuse anything: the next daily run opens a new one.
 
 ## Overrides
 

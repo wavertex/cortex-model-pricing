@@ -37,13 +37,13 @@ test('the prefixed entry wins over the bare one, whatever the order', () => {
 test("ignores other providers, and LiteLLM's own OpenRouter rows", () => {
   assert.equal(from({ x: chat('bedrock', 1e-6, 1e-6), 'openrouter/y': chat('openrouter', 1e-6, 1e-6) }).size, 0);
 });
-test('OpenRouter: keeps the id, skips negative prices, allows zero only for :free', () => {
+test('OpenRouter: keeps the id and a zero, skips negative prices', () => {
   const or = { data: [
     { id: 'openai/gpt-4o', pricing: { prompt: '0.0000025', completion: '0.00001' } },
     { id: 'openrouter/auto', pricing: { prompt: '-1', completion: '-1' } },
     { id: 'a/b:free', pricing: { prompt: '0', completion: '0' } },
     { id: 'a/c', pricing: { prompt: '0', completion: '0' } } ] };
-  assert.deepEqual([...from({}, or).keys()], ['openrouter openai/gpt-4o', 'openrouter a/b:free']);
+  assert.deepEqual([...from({}, or).keys()], ['openrouter openai/gpt-4o', 'openrouter a/b:free', 'openrouter a/c']);
 });
 test('skips a missing name and one that could forge a report row', () => {
   const price = [1e-6, 1e-6];

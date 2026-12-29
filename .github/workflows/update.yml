@@ -61,6 +61,10 @@ jobs:
           # A fork can open a pull request from a branch with the same name: ignore it.
           pr=$(gh pr list --head held-prices --json number,isCrossRepository \
             --jq '.[] | select(.isCrossRepository | not) | .number')
+          # A push only refreshes an open request: opening one here would answer each merge with a new one.
+          if [ -z "$pr" ] && [ "$GITHUB_EVENT_NAME" = push ]; then
+            exit 0
+          fi
           if [ -f out/held.md ]; then
             git switch -c held-prices
             cp out/proposed.json prices.json

@@ -80,6 +80,29 @@ test('a jump that is also a mismatch is reported as a jump', () => {
   const r = run({ published: [row('m', 1, 2)], candidates: [row('m', 5, 2)], reference: refOf('m', 1, 2) });
   assert.equal(r.held[0].reason, 'jump');
 });
+test('an OpenRouter jump or disappearance is published without review', () => {
+  const r = run({
+    published: [row('a', 1, 2, 'openrouter'), row('b', 1, 2, 'openrouter')],
+    candidates: [row('a', 4, 1, 'openrouter')],
+  });
+  assert.deepEqual(r.prices, [row('a', 4, 1, 'openrouter')]);
+  assert.deepEqual(r.proposed, r.prices);
+  assert.deepEqual(r.held, []);
+});
+test('an OpenRouter price that falls to zero on either side is held as a jump', () => {
+  for (const zero of [row('a', 0, 0, 'openrouter'), row('a', 0, 2, 'openrouter'), row('a', 1, 0, 'openrouter')]) {
+    const r = run({ published: [row('a', 1, 2, 'openrouter')], candidates: [zero] });
+    assert.deepEqual(prices(r), [['1', '2']]);
+    assert.deepEqual(r.proposed, [zero]);
+    assert.equal(r.held[0].reason, 'jump');
+  }
+});
+test('a new OpenRouter model at zero is left out, unless it is a :free one', () => {
+  const free = row('b:free', 0, 0, 'openrouter');
+  const r = run({ candidates: [row('a', 0, 0, 'openrouter'), free] });
+  assert.deepEqual(r.prices, [free]);
+  assert.deepEqual(r.held, []);
+});
 test('proposed carries the held change; a held disappearance is absent from proposed', () => {
   const r = run({
     published: [row('a', 1, 2), row('b', 1, 2)],

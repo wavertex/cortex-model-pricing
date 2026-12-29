@@ -52,7 +52,6 @@ export function candidatesFrom(litellm, openrouter) {
     const input = perMtok(m.pricing?.prompt);
     const output = perMtok(m.pricing?.completion);
     if (input === null || output === null) continue;
-    if (!m.id.endsWith(':free') && (input === '0' || output === '0')) continue;
     rows.set(rowKey('openrouter', m.id), row('openrouter', m.id, input, output));
   }
   return rows;

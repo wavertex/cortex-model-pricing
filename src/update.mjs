@@ -1,7 +1,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { decide, heldReport } from './decide.mjs';
-import { candidatesFrom, referenceFrom } from './sources.mjs';
+import { candidatesFrom, referenceFrom, rowKey } from './sources.mjs';
 
 const LITELLM = 'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json';
 const OPENROUTER = 'https://openrouter.ai/api/v1/models';
@@ -34,8 +34,16 @@ export async function update({ dir, fetchJson, now }) {
   if (!fromOpenrouter.size) throw new Error('No price found in the OpenRouter list');
   if (!reference.size) throw new Error('No price found in the models.dev list');
 
+  const published = await publishedPrices(join(dir, 'prices.json'));
+  // Their disappearance is not reviewed, so a truncated answer must not empty the list.
+  const known = published.filter((r) => r.provider === 'openrouter');
+  const gone = known.filter((r) => !fromOpenrouter.has(rowKey(r.provider, r.model)));
+  if (gone.length > known.length * 0.1) {
+    throw new Error(`${gone.length} of ${known.length} OpenRouter models are no longer in its list`);
+  }
+
   const { prices, proposed, held } = decide({
-    published: await publishedPrices(join(dir, 'prices.json')),
+    published,
     candidates: new Map([...fromLitellm, ...fromOpenrouter]),
     reference,
     overrides: await readJson(join(dir, 'overrides.json')),

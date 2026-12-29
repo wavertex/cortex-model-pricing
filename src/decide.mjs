@@ -13,6 +13,8 @@ const isJump = (from, to) => {
   return [[a.input, b.input], [a.output, b.output]].some(([old, now]) =>
     old === 0 ? now > 0 : now / old >= 2 || now / old <= 0.5);
 };
+// Only a `:free` OpenRouter model is expected at zero.
+const isOddZero = (r) => !r.model.endsWith(':free') && Object.values(price(r)).includes(0);
 const disagrees = (r, ref) => {
   const p = price(r);
   return Math.abs(p.input - ref.input) > TOLERANCE || Math.abs(p.output - ref.output) > TOLERANCE;
@@ -58,11 +60,18 @@ export function decide({ published, candidates, reference, overrides }) {
       if (from) prices.push(from);
       if (to) proposed.push(to);
     };
+    // OpenRouter's own API is authoritative, and its prices move several times a day.
+    const trusted = (from ?? to).provider === 'openrouter';
     if (!to) {
-      hold('gone');
+      if (!trusted) hold('gone');
     } else if (from && sameRow(from, to)) {
       prices.push(from);
       proposed.push(from);
+    } else if (trusted && isOddZero(to)) {
+      if (from) hold('jump');
+    } else if (trusted) {
+      prices.push(to);
+      proposed.push(to);
     } else if (from && isJump(from, to)) {
       hold('jump');
     } else if (ref && disagrees(to, ref)) {
